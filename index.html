@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kangaroo Practice Workbook</title>
+<meta name="claude:search" content="An interactive math practice workbook for young children preparing for the Math Kangaroo competition, grades 1 and 2 paper. A child taps one of five answers on large question cards with drawn figures and gets hints and explanations, sorted into eight topics like logic, shapes and patterns. Includes a timed 24-question practice test with 3-, 4- and 5-point questions and a parent corner with strategy tips and progress bars. Similar to a math olympiad or competition-prep flashcard workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  children: bright, friendly, but a careful working tool for a parent and kid side by side
+   IDEA   a kids' activity workbook: coloured topic tabs and one big question card per page
+   PICTURE the question card itself, with its drawn figure and five fat answer buttons
+   COLOUR outback orange band, deep ink, points colours sky (3), orange (4), magenta (5)
+   TYPE   Baloo 2 rounded display + Nunito text
+   LAYOUT laptop: card left, parent corner right; phone: tabs, card, parent corner stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15172c);--ink:light-dark(#1b2440,#eef0fb);--soft:light-dark(#5b6382,#a9afcf);--card:light-dark(#fff6ea,#202447);--line:light-dark(#ecdcc6,#373c68);--band:#ff9a2e;--bandink:#1b1b2f;--p3:light-dark(#1d7fe8,#5aa9ff);--p4:light-dark(#d86a00,#ffa24a);--p5:light-dark(#c8236a,#ff6fa8);--ok:light-dark(#11804a,#4ade80);--bad:light-dark(#c62828,#ff8a8a);--fill:light-dark(#ffe2bd,#5b3d1c);--fill2:light-dark(#cfe5ff,#23466e);--btn:light-dark(#ffffff,#2a2f5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--p3);outline-offset:2px}
+a{color:var(--p3)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:var(--bandink);padding:22px 0 0}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end}
+.top h1{font-size:clamp(30px,4.4vw,46px)}
+.top p{margin:4px 0 0;max-width:60ch;font-weight:600}
+.roo{width:120px;height:92px;align-self:end}
+.tabs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tab{border:0;background:#ffd29c;color:var(--bandink);border-radius:14px 14px 0 0;padding:10px 14px 8px;font-weight:800;font-size:15px;min-height:44px}
+.tab[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.tab.test{background:#c8236a;color:#fff}
+.tab.test[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 4px 0 #c8236a}
+@media(max-width:600px){.roo{display:none}.tab{font-size:14px;padding:8px 10px 6px}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Kangaroo Practice Workbook</h1>
+   <p>64 practice questions in the style of the Math Kangaroo Grades 1–2 test. Pick a topic, or try a timed practice test.</p>
+  </div>
+  <svg class="roo" viewBox="0 0 120 92" aria-hidden="true">
+   <ellipse cx="62" cy="88" rx="44" ry="4" fill="#1b1b2f" opacity=".18"/>
+   <path d="M18 70 Q4 60 10 44 Q26 66 46 66Z" fill="#a8520a"/>
+   <path d="M40 84 Q30 56 52 40 Q72 28 84 44 Q92 58 84 74 L92 84 Z" fill="#c2650f"/>
+   <path d="M58 62 Q70 56 78 64 Q76 76 64 76 Q56 72 58 62Z" fill="#f2b26a"/>
+   <path d="M78 46 Q80 26 94 22 Q106 22 108 32 Q104 42 92 44 Z" fill="#c2650f"/>
+   <path d="M90 24 L88 6 Q96 10 96 22Z" fill="#a8520a"/><path d="M96 23 L100 8 Q106 14 101 25Z" fill="#a8520a"/>
+   <circle cx="100" cy="31" r="2.2" fill="#1b1b2f"/><circle cx="108" cy="33" r="1.6" fill="#1b1b2f"/>
+   <path d="M76 50 Q84 56 80 62" stroke="#a8520a" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path d="M42 84 L66 84" stroke="#a8520a" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <nav class="tabs" id="tabs" aria-label="Topics"></nav>
+ </div>
+</header>
+
+<style>
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding-top:24px;padding-bottom:40px;align-items:start}
+@media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:var(--soft);font-weight:700;font-size:15px}
+.pts{color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;white-space:nowrap}
+.pts.p3{background:var(--p3)}.pts.p4{background:var(--p4)}.pts.p5{background:var(--p5)}
+.qtext{font-size:clamp(19px,2.3vw,23px);font-weight:700;margin:14px 0 6px;line-height:1.45}
+.fig{display:flex;justify-content:center;margin:10px 0 4px}
+.fig svg{max-width:100%;height:auto}
+.opts{display:grid;gap:10px;margin:16px 0 8px}
+.opts.row{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:10px;min-height:56px;border:2px solid var(--line);background:var(--btn);border-radius:16px;padding:8px 12px;font-weight:800;font-size:19px;text-align:left;transition:transform .12s}
+.opt:hover{border-color:var(--p4)}
+.opt:active{transform:scale(.97)}
+.row .opt{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;text-align:center}
+.let{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);font-size:14px;flex:none}
+.opt.sel{border-color:var(--p3);box-shadow:inset 0 0 0 2px var(--p3)}
+.opt.sel .let{background:var(--p3);color:#fff}
+.opt.no{border-color:var(--bad);opacity:.7}
+.opt.no .let{background:var(--bad);color:#fff}
+.opt.yes{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.opt.yes .let{background:var(--ok);color:#fff}
+.opt svg{display:block}
+.fb{min-height:28px;font-weight:700;margin:6px 0 0}
+.fb .ok{color:var(--ok)}.fb .bad{color:var(--bad)}
+.fb .why{display:block;font-weight:600;color:var(--ink);margin-top:4px}
+.hint{background:var(--bg);border:2px dashed var(--p4);border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
+.bar .grp{display:flex;flex-wrap:wrap;gap:8px}
+.b{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--btn);padding:8px 16px;font-weight:800}
+.b.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.b:disabled{opacity:.4;cursor:default}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--btn);font-size:12px;font-weight:800;padding:0}
+.dot.cur{border-color:var(--ink)}
+.dot.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.dot.done{background:var(--p3);border-color:var(--p3);color:#fff}
+.timer{font-family:"Baloo 2",sans-serif;font-size:28px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.score{font-family:"Baloo 2",sans-serif;font-size:clamp(44px,7vw,72px);font-weight:800;line-height:1}
+@media(max-width:600px){.opts.row{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.row .opt{font-size:17px;padding:6px 2px}.opt{font-size:17px}}
+</style>
+<main class="wrap">
+ <section class="card" id="card" aria-live="polite"></section>
+
+<style>
+.side{display:grid;gap:18px}
+.panel{border:2px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:24px;margin-bottom:6px}
+.panel p{margin:6px 0}
+.prog{display:grid;gap:8px;margin-top:8px}
+.pr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:15px;font-weight:700}
+.track{height:14px;border-radius:7px;background:var(--line);overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.track .r{background:var(--ok)}.track .w{background:var(--bad);opacity:.75}
+.pr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.facts{margin:6px 0 0;padding-left:1.1em}
+.facts li{margin:4px 0}
+.small{font-size:14px;color:var(--soft)}
+</style>
+ <aside class="side">
+  <div class="panel" id="tip"></div>
+  <div class="panel">
+   <h2>Her progress</h2>
+   <p class="small">Counts her first try at each question in practice mode.</p>
+   <div class="prog" id="prog"></div>
+   <div class="legend"><span><i style="background:var(--ok)"></i>Right first try</span><span><i style="background:var(--bad);opacity:.75"></i>Needed another try</span></div>
+   <div class="bar" style="margin-top:12px"><span id="resetBox"><button class="b" id="reset" type="button">Reset progress</button></span></div>
+  </div>
+  <div class="panel">
+   <h2>About the real test</h2>
+   <ul class="facts">
+    <li>Grades 1 and 2 take the same 24-question paper. Each grade is ranked separately.</li>
+    <li>75 minutes, no calculators. That's about 3 minutes per question.</li>
+    <li>8 questions each are worth 3, 4 and 5 points, so the top score is 96.</li>
+    <li>Wrong answers don't lose points, so she should never leave one blank.</li>
+   </ul>
+   <p class="small">These are original practice questions, not official Math Kangaroo questions. Official sample questions and past answer keys are on <a href="https://mathkangaroo.org/mks/">mathkangaroo.org</a>.</p>
+  </div>
+ </aside>
+</main>
+
+<style>
+footer{border-top:2px solid var(--line);padding:18px 0 28px;font-size:14px;color:var(--soft)}
+footer a{word-break:break-word}
+</style>
+<footer>
+ <div class="wrap">Test facts come from Math Kangaroo USA: <a href="https://mathkangaroo.org/mks/resources/math-kangaroo-scoring/">Math Kangaroo Scoring</a> and <a href="https://mathkangaroo.org/mks/faqs/about-the-test/">FAQ: About the Test</a>. Every answer in this workbook was checked by a computer program.</div>
+</footer>
+
+<script>
+{
+const DATA = {"topics": [{"id": "num", "name": "Number puzzles", "tip": "Plug the answers back in. On a multiple-choice test, she can test each option in the story and keep the one that works. For digit questions, write the list out and count; don't guess."}, {"id": "logic", "name": "Logic", "tip": "Act it out. Line up toys or draw stick figures for who is ahead or behind. For true/false puzzles, try each possibility one at a time and see which one doesn't break a rule."}, {"id": "pat", "name": "Patterns", "tip": "Find the chunk that repeats, or the jump between numbers. Write the jumps (+3, +3, ...) under the numbers. For 'the 15th one' questions, count by the length of the repeating chunk."}, {"id": "geo", "name": "Shapes", "tip": "Count by size. First count the small pieces, then shapes made of 2 pieces, then 3, and so on. Mark each one with a finger or a colored pencil so nothing is counted twice."}, {"id": "spa", "name": "Thinking in 3D", "tip": "Use real things. Fold and punch real paper, turn a real die, and build with blocks or LEGO. After a few tries she will start to see it in her head."}, {"id": "meas", "name": "Time, money & weight", "tip": "Draw it. Sketch the clock and move the hour hand first, then the minutes. For balance scales, swap one thing for what it weighs the same as."}, {"id": "word", "name": "Story problems", "tip": "Draw a quick picture of the story. If the question gives the end and asks for the start, work backwards and undo each step in reverse order."}, {"id": "count", "name": "Counting & ways", "tip": "Make an organized list. Start with the smallest choice, write every way in order, and stop when the list repeats. A neat list is how she knows she hasn't missed one."}], "questions": [{"id": "num1", "topic": "num", "pts": 3, "q": "Mia has 7 stickers. Her brother has 5 more stickers than Mia. How many stickers do they have altogether?", "opts": ["11", "12", "14", "17", "19"], "ans": 4, "why": "Her brother has 7 + 5 = 12. Together: 7 + 12 = 19."}, {"id": "num2", "topic": "num", "pts": 3, "q": "Which number goes in the box?  14 + ☐ = 9 + 13", "opts": ["8", "9", "13", "18", "22"], "ans": 0, "why": "9 + 13 = 22, and 14 + 8 = 22."}, {"id": "num3", "topic": "num", "pts": 4, "q": "Each shape stands for a number.  ▲ + ▲ = 10   and   ▲ + ● = 12.  What number is ●?", "opts": ["2", "5", "6", "7", "8"], "ans": 3, "why": "▲ + ▲ = 10, so ▲ = 5. Then 5 + ● = 12, so ● = 7."}, {"id": "num4", "topic": "num", "pts": 4, "q": "Sam writes all the numbers from 1 to 30. How many times does he write the digit 2?", "opts": ["3", "10", "11", "12", "13"], "ans": 4, "why": "2, 12 and 22 use a 2 in the ones place (3 times). 20 to 29 use a 2 in the tens place (10 times). 3 + 10 = 13."}, {"id": "num5", "topic": "num", "pts": 4, "q": "Lena uses the digits 3, 0 and 7 to make two-digit numbers (a number can't start with 0). What is the biggest number she can make minus the smallest one?", "opts": ["37", "40", "43", "67", "70"], "ans": 2, "why": "Biggest: 73. Smallest: 30 (it can't start with 0). 73 − 30 = 43."}, {"id": "num6", "topic": "num", "pts": 5, "q": "A kangaroo starts at 0 on a number line. It jumps 4 forward, then 1 back, then 4 forward, then 1 back, and so on. After how many jumps does it first land on 10?", "opts": ["5", "6", "7", "8", "10"], "ans": 0, "why": "It lands on 4, 3, 7, 6, 10. That's 5 jumps."}, {"id": "num7", "topic": "num", "pts": 5, "q": "Anna has only 5¢ coins and 10¢ coins. She has 8 coins worth 55¢ in all. How many 10¢ coins does she have?", "opts": ["2", "3", "4", "5", "6"], "ans": 1, "why": "Three 10¢ coins make 30¢ and five 5¢ coins make 25¢. That's 8 coins and 30¢ + 25¢ = 55¢."}, {"id": "num8", "topic": "num", "pts": 5, "q": "I am a two-digit number. My two digits add up to 9. My tens digit is 3 more than my ones digit. What number am I?", "opts": ["36", "45", "54", "63", "72"], "ans": 3, "why": "Every option adds to 9, so check the second clue: in 63, 6 is 3 more than 3."}, {"id": "log1", "topic": "logic", "pts": 3, "q": "Four children stand in a line. Dan is first. Ben is somewhere in front of Cara. Ada is somewhere behind Cara. Who is last?", "opts": ["Ada", "Ben", "Cara", "Dan", "We can't tell"], "ans": 0, "why": "Dan is first, then Ben, then Cara, then Ada."}, {"id": "log2", "topic": "logic", "pts": 3, "q": "Tom is taller than Sue. Sue is taller than Kim. Ray is shorter than Kim. Who is the shortest?", "opts": ["Tom", "Sue", "Kim", "Ray", "We can't tell"], "ans": 3, "why": "From tallest to shortest: Tom, Sue, Kim, Ray."}, {"id": "log3", "topic": "logic", "pts": 3, "q": "The day after tomorrow is Monday. What day was yesterday?", "opts": ["Thursday", "Friday", "Saturday", "Sunday", "Tuesday"], "ans": 1, "why": "If the day after tomorrow is Monday, tomorrow is Sunday and today is Saturday. So yesterday was Friday."}, {"id": "log4", "topic": "logic", "pts": 4, "q": "A ball is hidden in one of three boxes: red, blue or green. The red box says: \"The ball is in me.\" The blue box says: \"The ball is not in me.\" The green box says: \"The ball is not in the red box.\" Only ONE box is telling the truth. Where is the ball?", "opts": ["Red box", "Blue box", "Green box", "It could be in any box", "It is in no box"], "ans": 1, "why": "Try each box. If the ball is in the blue box, only the green box's sentence is true. Every other choice makes two sentences true."}, {"id": "log5", "topic": "logic", "pts": 4, "q": "Ann, Bo, Cy and Di each have one pet: a cat, a dog, a fish or a bird. Ann's pet has fur. Bo's pet has no fur. Cy's pet has no fur and can't fly. Di's pet doesn't say \"meow.\" Who has the dog?", "opts": ["Ann", "Bo", "Cy", "Di", "We can't tell"], "ans": 3, "why": "Cy's pet has no fur and can't fly, so it's the fish. Bo has no fur, so Bo has the bird. The cat and dog are left for Ann and Di, and Di's pet doesn't meow, so Di has the dog."}, {"id": "log6", "topic": "logic", "pts": 4, "q": "A kangaroo, a koala and an emu ran a race with no ties. The koala did not win. The emu was not last. The kangaroo finished right before the koala. Who won?", "opts": ["Kangaroo", "Koala", "Emu", "Kangaroo and emu tied", "We can't tell"], "ans": 2, "why": "Kangaroo-koala must be next to each other. If they were 1st and 2nd, the emu would be last, which breaks a rule. So it's emu, kangaroo, koala."}, {"id": "log7", "topic": "logic", "pts": 5, "q": "A drawer has 5 red socks and 4 blue socks. It's dark, so Leo can't see colors. How many socks must he take out to be SURE he has 2 red socks?", "opts": ["2", "3", "5", "6", "7"], "ans": 3, "why": "In the unluckiest case he first takes all 4 blue socks. Then 2 more must both be red: 4 + 2 = 6."}, {"id": "log8", "topic": "logic", "pts": 5, "q": "Ann, Bo and Cy each either always tell the truth or always fib. Ann says: \"Bo fibs.\" Bo says: \"Cy fibs.\" Cy says: \"Ann and Bo both fib.\" How many of them fib?", "opts": ["0", "1", "2", "3", "We can't tell"], "ans": 2, "why": "If Cy told the truth, Ann would fib, so Bo would be truthful, which breaks Cy's sentence. So Cy fibs, Bo is truthful, and Ann fibs. Two of them fib."}, {"id": "pat1", "topic": "pat", "pts": 3, "q": "Which number comes next?  2, 5, 8, 11, ☐, 17", "opts": ["10", "11", "12", "13", "14"], "ans": 4, "why": "Each number is 3 more than the one before: 11 + 3 = 14, and 14 + 3 = 17."}, {"id": "pat2", "topic": "pat", "pts": 3, "q": "These shapes keep repeating in the same order. Which shape is 15th?", "fig": {"t": "shapes", "seq": ["star", "circle", "tri", "tri", "star", "circle", "tri", "tri"]}, "opts": [{"shape": "star"}, {"shape": "circle"}, {"shape": "tri"}, {"shape": "square"}, {"shape": "diamond"}], "ans": 2, "why": "The repeating chunk is 4 shapes long: star, circle, triangle, triangle. The 12th shape ends a chunk, so the 13th is a star, the 14th a circle, and the 15th a triangle."}, {"id": "pat3", "topic": "pat", "pts": 4, "q": "Which number comes next?  1, 2, 4, 7, 11, 16, ☐", "opts": ["20", "21", "22", "23", "24"], "ans": 2, "why": "The jumps grow by one each time: +1, +2, +3, +4, +5, then +6. 16 + 6 = 22."}, {"id": "pat4", "topic": "pat", "pts": 4, "q": "Zoe strings beads in groups: 1 red, then 2 blue, then 3 red, then 4 blue, then 5 red, and so on. How many red beads are in the first 6 groups?", "opts": ["6", "9", "10", "12", "21"], "ans": 1, "why": "The red groups are the 1st, 3rd and 5th groups: 1 + 3 + 5 = 9."}, {"id": "pat5", "topic": "pat", "pts": 4, "q": "Triangles are built in a row with sticks. 1 triangle uses 3 sticks, 2 triangles use 5 sticks and 3 triangles use 7 sticks. How many sticks are needed for 6 triangles?", "fig": {"t": "strip", "ns": [1, 2, 3]}, "opts": ["11", "12", "13", "15", "18"], "ans": 2, "why": "Each new triangle adds 2 sticks: 3, 5, 7, 9, 11, 13."}, {"id": "pat6", "topic": "pat", "pts": 5, "q": "In this number pyramid, each block is the sum of the two blocks right under it. What number goes in the block with the question mark?", "fig": {"t": "pyr", "rows": [["16"], ["", ""], ["4", "?", "2"]]}, "opts": ["3", "4", "5", "6", "10"], "ans": 2, "why": "Try 5: the middle row is 4 + 5 = 9 and 5 + 2 = 7, and 9 + 7 = 16. It works."}, {"id": "pat7", "topic": "pat", "pts": 5, "q": "Figures 1, 2 and 3 are made of small squares. The pattern continues. How many squares must be added to Figure 4 to make Figure 5?", "fig": {"t": "sqgrow"}, "opts": ["5", "7", "9", "10", "25"], "ans": 2, "why": "Figure 4 is 4 by 4 = 16 squares and Figure 5 is 5 by 5 = 25 squares. 25 − 16 = 9."}, {"id": "pat8", "topic": "pat", "pts": 5, "q": "Kira writes numbers in rows. Row 1: 1. Row 2: 2 3. Row 3: 4 5 6. Row 4: 7 8 9 10. She keeps going. What is the FIRST number in row 6?", "opts": ["16", "18", "20", "21", "25"], "ans": 0, "why": "Row 5 has 5 numbers: 11 to 15. So row 6 starts with 16."}, {"id": "geo1", "topic": "geo", "pts": 3, "q": "How many triangles can you find in this picture?", "fig": {"t": "tri", "cuts": 1}, "opts": ["2", "3", "4", "5", "6"], "ans": 1, "why": "2 small triangles plus the big one they make together: 3."}, {"id": "geo2", "topic": "geo", "pts": 3, "q": "How many squares of any size can you find in this picture?", "fig": {"t": "grid", "w": 2, "h": 2}, "opts": ["5", "6", "8", "9", "10"], "ans": 0, "why": "4 small squares plus 1 big square around them: 5."}, {"id": "geo3", "topic": "geo", "pts": 4, "q": "How many rectangles of any size are in this strip? (A square counts as a rectangle too.)", "fig": {"t": "grid", "w": 3, "h": 1}, "opts": ["3", "4", "5", "6", "7"], "ans": 3, "why": "3 one-square pieces, 2 two-square pieces and 1 three-square piece: 3 + 2 + 1 = 6."}, {"id": "geo4", "topic": "geo", "pts": 4, "q": "An ant walks all the way around the outside edge of these tiles. Each tile edge is 1 step. How many steps does the ant take?", "fig": {"t": "grid", "w": 3, "h": 2}, "opts": ["5", "6", "8", "10", "12"], "ans": 3, "why": "3 steps along the top, 2 down the side, 3 along the bottom and 2 up: 3 + 2 + 3 + 2 = 10."}, {"id": "geo5", "topic": "geo", "pts": 4, "q": "One square takes 4 matchsticks. How many matchsticks do you need to build a 2 by 2 square made of 4 small squares?", "fig": {"t": "grid", "w": 1, "h": 1, "sticks": true}, "opts": ["8", "9", "10", "12", "16"], "ans": 3, "why": "There are 3 rows of 2 flat sticks (6) and 3 columns of 2 standing sticks (6). 6 + 6 = 12."}, {"id": "geo6", "topic": "geo", "pts": 5, "q": "How many triangles can you find in this picture?", "fig": {"t": "tri", "cuts": 2}, "opts": ["3", "4", "5", "6", "7"], "ans": 3, "why": "3 small triangles, 2 triangles made of 2 small ones, and the 1 big one: 3 + 2 + 1 = 6."}, {"id": "geo7", "topic": "geo", "pts": 5, "q": "How many squares of any size can you find in this picture?", "fig": {"t": "grid", "w": 3, "h": 3}, "opts": ["9", "10", "12", "13", "14"], "ans": 4, "why": "9 small squares, 4 squares made of 2 by 2, and 1 big 3 by 3 square: 9 + 4 + 1 = 14."}, {"id": "geo8", "topic": "geo", "pts": 5, "q": "This big square is made of 25 tiles. How many tiles touch the outside edge of the big square?", "fig": {"t": "grid", "w": 5, "h": 5}, "opts": ["9", "16", "20", "24", "25"], "ans": 1, "why": "The inside part is 3 by 3 = 9 tiles that don't touch the edge. 25 − 9 = 16."}, {"id": "spa1", "topic": "spa", "pts": 3, "q": "A mirror is held up straight next to each letter. Which letter looks exactly the same in the mirror?", "opts": ["B", "F", "J", "A", "S"], "ans": 3, "why": "A's left half and right half match, so its mirror picture looks the same. The others flip around."}, {"id": "spa2", "topic": "spa", "pts": 3, "q": "On a regular die, the numbers on opposite faces always add up to 7. The top face shows 2. What number is on the bottom face?", "opts": ["1", "2", "3", "4", "5"], "ans": 4, "why": "2 + 5 = 7, so 5 is on the bottom."}, {"id": "spa3", "topic": "spa", "pts": 4, "q": "This wall of blocks looks like a staircase. How many more blocks are needed to make it a full square wall that is 3 blocks wide and 3 blocks tall?", "fig": {"t": "stairs", "cols": [3, 2, 1]}, "opts": ["1", "2", "3", "4", "6"], "ans": 2, "why": "A full 3 by 3 wall has 9 blocks. The staircase has 3 + 2 + 1 = 6. 9 − 6 = 3."}, {"id": "spa4", "topic": "spa", "pts": 4, "q": "An arrow points up. It turns a quarter turn clockwise (the way clock hands move). Then it turns a half turn. Which way does it point now?", "opts": ["Up", "Down", "Left", "Right", "We can't tell"], "ans": 2, "why": "A quarter turn clockwise takes it from up to right. A half turn takes right to left."}, {"id": "spa5", "topic": "spa", "pts": 4, "q": "Jo folds a square sheet of paper in half, then in half again. She punches ONE hole through all the layers. How many holes are there when she unfolds the paper?", "opts": ["1", "2", "3", "4", "8"], "ans": 3, "why": "Two folds make 4 layers, and the punch goes through every layer: 4 holes."}, {"id": "spa6", "topic": "spa", "pts": 5, "q": "Four of these shapes can be folded along the lines to make a cube. Which one CANNOT?", "opts": [{"net": [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]]}, {"net": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]]}, {"net": [[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [3, 2]]}, {"net": [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]]}, {"net": [[0, 0], [1, 0], [2, 0], [2, 1], [3, 1], [4, 1]]}], "ans": 1, "why": "Shape B is 2 rows of 3. When you fold it, some squares land on top of each other and one side of the cube stays open."}, {"id": "spa7", "topic": "spa", "pts": 5, "q": "A robot starts at the arrow, facing up. It moves 2 dots forward, turns right, moves 3 dots forward, turns right again and moves 1 dot forward. Which letter does it stop on?", "fig": {"t": "robot", "pts": {"A": [2, 1], "B": [3, 2], "C": [3, 1], "D": [4, 1], "E": [1, 3]}}, "opts": ["A", "B", "C", "D", "E"], "ans": 2, "why": "Up 2 dots, then right 3 dots, then down 1 dot (the second right turn makes it face down). It stops on C."}, {"id": "spa8", "topic": "spa", "pts": 5, "q": "This big cube is made of 8 small cubes. The big cube is dipped in paint so the whole outside gets painted. How many small-cube faces have paint on them?", "fig": {"t": "iso", "n": 2}, "opts": ["6", "8", "12", "24", "48"], "ans": 3, "why": "Each of the 6 sides of the big cube is made of 4 small faces: 6 × 4 = 24. (You can also count it as 8 cubes × 3 painted faces.)"}, {"id": "mea1", "topic": "meas", "pts": 3, "q": "The clock shows what time it is now. What time will it be in 2 hours?", "fig": {"t": "clock", "h": 3, "m": 0}, "opts": ["1:00", "2:00", "4:00", "5:00", "6:00"], "ans": 3, "why": "It's 3:00 now. 2 hours later it is 5:00."}, {"id": "mea2", "topic": "meas", "pts": 3, "q": "1 apple weighs the same as 3 plums. How many plums weigh the same as 2 apples?", "opts": ["2", "3", "4", "5", "6"], "ans": 4, "why": "Each apple can be swapped for 3 plums: 3 + 3 = 6."}, {"id": "mea3", "topic": "meas", "pts": 4, "q": "A pencil costs 15¢ and an eraser costs 20¢. Lily buys 2 pencils and 1 eraser and pays with $1 (100¢). How much change does she get?", "opts": ["35¢", "45¢", "50¢", "55¢", "65¢"], "ans": 2, "why": "15 + 15 + 20 = 50¢. 100 − 50 = 50¢ change."}, {"id": "mea4", "topic": "meas", "pts": 4, "q": "Today is Wednesday, the 10th. What day of the week will the 24th of the same month be?", "opts": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "ans": 2, "why": "From the 10th to the 24th is 14 days, which is exactly 2 weeks. So it is Wednesday again."}, {"id": "mea5", "topic": "meas", "pts": 4, "q": "3 blocks weigh the same as 1 teddy bear. The teddy bear and 2 blocks together weigh 15 pounds. How much does 1 block weigh?", "opts": ["2 pounds", "3 pounds", "4 pounds", "5 pounds", "9 pounds"], "ans": 1, "why": "Swap the teddy for 3 blocks: 3 + 2 = 5 blocks weigh 15 pounds, so 1 block weighs 3 pounds."}, {"id": "mea6", "topic": "meas", "pts": 5, "q": "A ribbon is cut into 4 equal pieces using 3 cuts. How many cuts are needed to cut the same kind of ribbon into 10 equal pieces?", "opts": ["8", "9", "10", "11", "20"], "ans": 1, "why": "Each cut makes one more piece. 1 ribbon becomes 10 pieces with 9 cuts."}, {"id": "mea7", "topic": "meas", "pts": 5, "q": "A movie starts at 4:45 and lasts 1 hour and 30 minutes. What time does it end?", "opts": ["5:15", "5:45", "6:00", "6:15", "6:45"], "ans": 3, "why": "4:45 plus 1 hour is 5:45. 30 more minutes makes 6:15."}, {"id": "mea8", "topic": "meas", "pts": 5, "q": "In how many different ways can you make 20¢ using only 5¢ and 10¢ coins?", "opts": ["3", "4", "5", "6", "8"], "ans": 0, "why": "Four 5¢ coins; one 10¢ and two 5¢ coins; or two 10¢ coins. That's 3 ways."}, {"id": "wor1", "topic": "word", "pts": 3, "q": "There are 12 birds in a tree. 5 birds fly away, then 3 birds come back. How many birds are in the tree now?", "opts": ["4", "7", "9", "10", "20"], "ans": 3, "why": "12 − 5 = 7, then 7 + 3 = 10."}, {"id": "wor2", "topic": "word", "pts": 3, "q": "Kim is 7 years old. Her brother is 3 years older than she is. How old will her brother be in 4 years?", "opts": ["10", "11", "13", "14", "15"], "ans": 3, "why": "Her brother is 10 now. In 4 years he will be 14."}, {"id": "wor3", "topic": "word", "pts": 4, "q": "Max thinks of a number. He adds 6, then takes away 4, and gets 10. What number did he think of?", "opts": ["8", "10", "12", "16", "20"], "ans": 0, "why": "Work backwards: 10 + 4 = 14, then 14 − 6 = 8."}, {"id": "wor4", "topic": "word", "pts": 4, "q": "There are some chickens and some dogs in a yard. Altogether there are 5 heads and 14 legs. How many dogs are there?", "opts": ["1", "2", "3", "4", "5"], "ans": 1, "why": "If all 5 were chickens there would be 10 legs. Each dog adds 2 more legs, and 14 − 10 = 4, so there are 2 dogs."}, {"id": "wor5", "topic": "word", "pts": 4, "q": "Ana gives 3 candies to Ben. Now they each have 10 candies. How many candies did Ana have at first?", "opts": ["7", "10", "13", "16", "20"], "ans": 2, "why": "Undo the giving: Ana gets her 3 candies back, so 10 + 3 = 13."}, {"id": "wor6", "topic": "word", "pts": 5, "q": "A frog is at the bottom of a well that is 10 feet deep. Each day it climbs up 3 feet. Each night it slides back down 2 feet. On which day does it get out of the well?", "opts": ["5th day", "7th day", "8th day", "9th day", "10th day"], "ans": 2, "why": "After each full day and night it is 1 foot higher. After 7 nights it is at 7 feet, and on the 8th day it climbs 3 feet to 10 feet and gets out."}, {"id": "wor7", "topic": "word", "pts": 5, "q": "Kids are standing in a line. Tia is 4th from the front and 6th from the back. How many kids are in the line?", "opts": ["9", "10", "11", "12", "24"], "ans": 0, "why": "3 kids are in front of Tia and 5 are behind her: 3 + 1 + 5 = 9."}, {"id": "wor8", "topic": "word", "pts": 5, "q": "Three friends have 10 marbles altogether. Each friend has at least 1 marble, and no two friends have the same number. Ella has the most. What is the SMALLEST number of marbles Ella could have?", "opts": ["4", "5", "6", "7", "8"], "ans": 1, "why": "If Ella had 4, the other two could have at most 3 + 2 = 5, for a total of only 9. With 5 it works: 5 + 3 + 2 = 10."}, {"id": "cnt1", "topic": "count", "pts": 3, "q": "How many different two-digit numbers can you make using only the digits 1 and 2? (A digit may be used twice.)", "opts": ["2", "3", "4", "5", "6"], "ans": 2, "why": "11, 12, 21 and 22: 4 numbers."}, {"id": "cnt2", "topic": "count", "pts": 3, "q": "Pia has 3 shirts and 2 pairs of pants. How many different outfits of 1 shirt and 1 pair of pants can she make?", "opts": ["3", "5", "6", "8", "9"], "ans": 2, "why": "Each of the 3 shirts goes with 2 pairs of pants: 3 × 2 = 6."}, {"id": "cnt3", "topic": "count", "pts": 4, "q": "How many numbers bigger than 10 and smaller than 50 have digits that add up to 5?", "opts": ["3", "4", "5", "6", "7"], "ans": 1, "why": "14, 23, 32 and 41. (50 is not smaller than 50, and 5 is not bigger than 10.)"}, {"id": "cnt4", "topic": "count", "pts": 4, "q": "Tickets are numbered from 1 to 20. How many tickets have an even number that is bigger than 11?", "opts": ["4", "5", "6", "9", "10"], "ans": 1, "why": "12, 14, 16, 18 and 20: 5 tickets."}, {"id": "cnt5", "topic": "count", "pts": 4, "q": "In how many different orders can Al, Bea and Cal stand in a line?", "opts": ["3", "4", "6", "8", "9"], "ans": 2, "why": "Any of the 3 can be first, and then either of the other 2 can be second: 3 × 2 = 6 orders."}, {"id": "cnt6", "topic": "count", "pts": 5, "q": "5 friends meet. Each friend gives every other friend exactly one high-five. How many high-fives are there?", "opts": ["4", "5", "6", "8", "10"], "ans": 4, "why": "The 1st friend high-fives 4 others, the 2nd friend 3 new ones, then 2, then 1: 4 + 3 + 2 + 1 = 10."}, {"id": "cnt7", "topic": "count", "pts": 5, "q": "A bug walks along the lines from S to E. It only moves right or up. How many different paths can it take?", "fig": {"t": "paths", "w": 2, "h": 2}, "opts": ["4", "5", "6", "8", "9"], "ans": 2, "why": "Every path has 2 steps right and 2 steps up. Listing them: RRUU, RURU, RUUR, URRU, URUR, UURR, which is 6 paths."}, {"id": "cnt8", "topic": "count", "pts": 5, "q": "How many of the numbers from 1 to 50 have the digit 3 in them?", "opts": ["5", "10", "13", "14", "15"], "ans": 3, "why": "3, 13, 23 and 43 (4 numbers), plus 30 to 39 (10 numbers): 4 + 10 = 14. Don't count 33 twice!"}]};
+const T = DATA.topics, QS = DATA.questions;
+const TOP = Object.fromEntries(T.map(t => [t.id, t]));
+const KEY = 'mk-workbook-v1';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+const hot = window.claude?.hot?.data;
+const S = {
+  view: (hot && hot.view) || saved.view || 'all',
+  idx: (hot && hot.idx) || 0,
+  first: saved.first || {},
+  tries: (hot && hot.tries) || {},
+  hint: false,
+  test: (hot && hot.test) || null,
+  confirmFinish: false, confirmReset: false
+};
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify({ first: S.first, view: S.view })); } catch (e) {} };
+try { window.claude?.hot?.snapshot?.(() => ({ view: S.view, idx: S.idx, tries: S.tries, test: S.test })); } catch (e) {}
+
+/* ---------- figures ---------- */
+const ST = 'stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"';
+let SC = 1;
+const svg = (w, h, body, label) => `<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*SC)}" height="${Math.round(h*SC)}" role="img" aria-label="${esc(label || 'figure')}">${body}</svg>`;
+function shape(n, x, y, r) {
+  const c = {star:'#f5b400',circle:'#2d8cff',tri:'#e8367a',square:'#18a957',diamond:'#8a5cf6'}[n];
+  if (n === 'circle') return `<circle cx="${x}" cy="${y}" r="${r*.8}" fill="${c}"/>`;
+  if (n === 'square') return `<rect x="${x-r*.75}" y="${y-r*.75}" width="${r*1.5}" height="${r*1.5}" rx="3" fill="${c}"/>`;
+  if (n === 'tri') return `<polygon points="${x},${y-r*.9} ${x+r*.95},${y+r*.75} ${x-r*.95},${y+r*.75}" fill="${c}"/>`;
+  if (n === 'diamond') return `<polygon points="${x},${y-r} ${x+r*.8},${y} ${x},${y+r} ${x-r*.8},${y}" fill="${c}"/>`;
+  let p = [];
+  for (let i = 0; i < 10; i++) { const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? r*.42 : r; p.push((x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1)); }
+  return `<polygon points="${p.join(' ')}" fill="${c}"/>`;
+}
+const FIG = {
+  grid(f) {
+    const s = f.w > 3 ? 40 : 52, W = f.w*s + 8, H = f.h*s + 8;
+    let b = '';
+    for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) b += `<rect x="${4+x*s}" y="${4+y*s}" width="${s}" height="${s}" fill="var(--fill)" ${ST}/>`;
+    if (f.sticks) {
+      const L = 70, o = 14; b = '';
+      const seg = (x1,y1,x2,y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d9a35b" stroke-width="7" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="5.5" fill="#d33"/>`;
+      b += seg(o+6,o,o+L-6,o) + seg(o+L,o+6,o+L,o+L-6) + seg(o+L-6,o+L,o+6,o+L) + seg(o,o+L-6,o,o+6);
+      return svg(L+2*o, L+2*o, b, 'four matchsticks making one square');
+    }
+    return svg(W, H, b, `a grid ${f.w} squares wide and ${f.h} tall`);
+  },
+  tri(f) {
+    const W = 260, H = 170, ax = 130, ay = 12, bl = 14, br = 246, by = 158, n = f.cuts + 1;
+    let b = `<polygon points="${ax},${ay} ${br},${by} ${bl},${by}" fill="var(--fill)" ${ST}/>`;
+    for (let i = 1; i < n; i++) { const x = bl + (br-bl)*i/n; b += `<line x1="${ax}" y1="${ay}" x2="${x}" y2="${by}" ${ST}/>`; }
+    return svg(W, H, b, 'a triangle split by lines from the top corner');
+  },
+  shapes(f) {
+    const r = 17, g = 46; let b = '';
+    f.seq.forEach((n, i) => b += shape(n, 24 + i*g, 26, r));
+    const x = 24 + f.seq.length*g;
+    b += `<text x="${x}" y="34" font-size="26" font-weight="800" fill="var(--ink)">…</text>`;
+    return svg(x + 34, 54, b, 'star, circle, triangle, triangle, repeating');
+  },
+  strip(f) {
+    const s = 40, h = 34.6; let b = '', x0 = 10;
+    f.ns.forEach(n => {
+      const B = i => [x0 + i*s, 20 + h], P = i => [x0 + s/2 + i*s, 20], seen = new Set(), segs = [];
+      const add = (p, q) => { const k = [p, q].map(String).sort().join('|'); if (!seen.has(k)) { seen.add(k); segs.push([p, q]); } };
+      for (let k = 0; k < n; k++) { const j = k >> 1; if (k % 2 === 0) { add(B(j), B(j+1)); add(B(j), P(j)); add(B(j+1), P(j)); } else { add(P(j), P(j+1)); add(P(j), B(j+1)); add(P(j+1), B(j+1)); } }
+      segs.forEach(([p, q]) => b += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#d9a35b" stroke-width="6" stroke-linecap="round"/>`);
+      const wdt = Math.ceil(n/2)*s + (n % 2 ? 0 : s/2);
+      b += `<text x="${x0 + wdt/2}" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="var(--soft)">${n} ${n > 1 ? 'triangles' : 'triangle'}</text>`;
+      x0 += wdt + 46;
+    });
+    return svg(x0 - 30, 92, b, 'rows of 1, 2 and 3 triangles made of sticks');
+  },
+  pyr(f) {
+    const w = 60, h = 42, W = f.rows.length*w + 8; let b = '';
+    f.rows.forEach((row, r) => row.forEach((v, i) => {
+      const x = 4 + (W - 8 - row.length*w)/2 + i*w, y = 4 + r*h;
+      b += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${v === '?' ? 'var(--fill2)' : 'var(--fill)'}" ${ST}/><text x="${x+w/2}" y="${y+28}" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">${esc(v)}</text>`;
+    }));
+    return svg(W, f.rows.length*h + 8, b, 'number pyramid with 16 on top and 4, question mark, 2 on the bottom');
+  },
+  sqgrow() {
+    const s = 20; let b = '', x0 = 8;
+    const slot = 70;
+    [1, 2, 3].forEach(n => {
+      const lx = x0 + (slot - n*s)/2;
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) b += `<rect x="${lx+x*s}" y="${70-(n-y)*s}" width="${s}" height="${s}" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/>`;
+      b += `<text x="${x0 + slot/2}" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="var(--soft)">Figure ${n}</text>`;
+      x0 += slot + 20;
+    });
+    return svg(x0 - 12, 100, b, 'Figure 1 is 1 square, Figure 2 is 2 by 2, Figure 3 is 3 by 3');
+  },
+  stairs(f) {
+    const s = 44; let b = '';
+    f.cols.forEach((c, x) => { for (let y = 0; y < c; y++) b += `<rect x="${6+x*s}" y="${6+(3-1-y)*s}" width="${s}" height="${s}" rx="4" fill="#d9874a" stroke="#7a3d14" stroke-width="2.5"/>`; });
+    return svg(f.cols.length*s + 12, 3*s + 12, b, 'blocks stacked 3, 2 and 1 high like a staircase');
+  },
+  robot(f) {
+    const g = 52, ox = 30, oy = 20, cols = 5, rows = 4, P = (x, y) => [ox + x*g, oy + (rows-1-y)*g]; let b = '';
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const [px, py] = P(x, y); b += `<circle cx="${px}" cy="${py}" r="4" fill="var(--soft)"/>`; }
+    const [sx, sy] = P(0, 0);
+    b += `<path d="M${sx} ${sy+10} L${sx} ${sy-18} M${sx-8} ${sy-10} L${sx} ${sy-20} L${sx+8} ${sy-10}" stroke="var(--p5)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for (const [k, [x, y]] of Object.entries(f.pts)) { const [px, py] = P(x, y); b += `<circle cx="${px}" cy="${py}" r="14" fill="var(--fill2)" stroke="var(--ink)" stroke-width="2"/><text x="${px}" y="${py+6}" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">${esc(k)}</text>`; }
+    return svg(ox*2 + (cols-1)*g, oy*2 + (rows-1)*g + 10, b, 'dot grid with a start arrow and letters A to E');
+  },
+  iso(f) {
+    const a = 38, c = a*.866, n = f.n, ox = 4 + n*c, oy = 4 + n*a, cubes = [];
+    for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) cubes.push([x, y, z]);
+    cubes.sort((p, q) => (p[0]+p[1]+p[2]) - (q[0]+q[1]+q[2]));
+    const P = (x, y, z) => `${(ox + (x - y)*c).toFixed(1)},${(oy + (x + y)*a/2 - z*a).toFixed(1)}`;
+    const face = (pts, fill) => `<polygon points="${pts.map(p => P(...p)).join(' ')}" fill="${fill}" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+    let b = '';
+    cubes.forEach(([x, y, z]) => {
+      b += face([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]], '#ffd27a');
+      b += face([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]], '#e89a3c');
+      b += face([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]], '#c4741f');
+    });
+    return svg(Math.ceil(2*ox), Math.ceil(oy + n*a + 6), b, 'a big cube made of 8 small cubes');
+  },
+  clock(f) {
+    const R = 70, C = 80; let b = `<circle cx="${C}" cy="${C}" r="${R}" fill="var(--btn)" stroke="var(--ink)" stroke-width="4"/>`;
+    for (let i = 1; i <= 12; i++) { const an = i*Math.PI/6 - Math.PI/2; b += `<text x="${(C + 54*Math.cos(an)).toFixed(1)}" y="${(C + 54*Math.sin(an) + 6).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">${i}</text>`; }
+    const hand = (deg, len, w) => { const an = deg*Math.PI/180 - Math.PI/2; return `<line x1="${C}" y1="${C}" x2="${(C + len*Math.cos(an)).toFixed(1)}" y2="${(C + len*Math.sin(an)).toFixed(1)}" stroke="var(--ink)" stroke-width="${w}" stroke-linecap="round"/>`; };
+    b += hand((f.h % 12 + f.m/60)*30, 32, 7) + hand(f.m*6, 50, 4) + `<circle cx="${C}" cy="${C}" r="5" fill="var(--p5)"/>`;
+    return svg(160, 160, b, `a clock showing ${f.h}:${String(f.m).padStart(2, '0')}`);
+  },
+  paths(f) {
+    const s = 60, o = 26; let b = '';
+    for (let i = 0; i <= f.w; i++) b += `<line x1="${o+i*s}" y1="${o}" x2="${o+i*s}" y2="${o+f.h*s}" ${ST}/>`;
+    for (let j = 0; j <= f.h; j++) b += `<line x1="${o}" y1="${o+j*s}" x2="${o+f.w*s}" y2="${o+j*s}" ${ST}/>`;
+    const lab = (x, y, t, c) => `<circle cx="${x}" cy="${y}" r="15" fill="${c}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${t}</text>`;
+    b += lab(o, o + f.h*s, 'S', 'var(--p3)') + lab(o + f.w*s, o, 'E', 'var(--p5)');
+    return svg(2*o + f.w*s, 2*o + f.h*s, b, 'a 2 by 2 grid with S at bottom left and E at top right');
+  },
+  net(cells) {
+    const s = 15, mx = Math.max(...cells.map(c => c[0])) + 1, my = Math.max(...cells.map(c => c[1])) + 1;
+    return svg(mx*s + 4, my*s + 4, cells.map(([x, y]) => `<rect x="${2+x*s}" y="${2+y*s}" width="${s}" height="${s}" fill="var(--fill)" stroke="var(--ink)" stroke-width="1.6"/>`).join(''), 'a flat shape of 6 squares');
+  }
+};
+const figHTML = q => { if (!q.fig) return ''; SC = q.fig.t === 'iso' || q.fig.t === 'clock' || q.fig.t === 'robot' || q.fig.t === 'pyr' ? 1.15 : 1.4; const h = `<div class="fig">${FIG[q.fig.t](q.fig)}</div>`; SC = 1; return h; };
+const optHTML = o => { if (typeof o === 'string') return esc(o); SC = o.net ? 1.5 : 1; const h = o.shape ? svg(40, 40, shape(o.shape, 20, 21, 17), o.shape) : FIG.net(o.net); SC = 1; return h; };
+const isRow = q => q.opts.every(o => typeof o !== 'string' || o.length <= 7);
+
+/* ---------- views ---------- */
+const $ = id => document.getElementById(id);
+const list = () => S.view === 'all' ? QS : QS.filter(q => q.topic === S.view);
+function tabs() {
+  const items = [['all', 'All topics'], ...T.map(t => [t.id, t.name]), ['test', 'Practice test']];
+  $('tabs').innerHTML = items.map(([id, n]) => `<button type="button" class="tab${id === 'test' ? ' test' : ''}" data-v="${id}" aria-pressed="${S.view === id}">${esc(n)}</button>`).join('');
+}
+function speak(q) {
+  try {
+    const t = (q.q + ' ' + q.opts.map((o, i) => 'ABCDE'[i] + ': ' + (typeof o === 'string' ? o : (o.shape || 'shape'))).join('. '))
+      .replace(/☐/g, 'box').replace(/▲/g, 'triangle').replace(/●/g, 'circle').replace(/¢/g, ' cents').replace(/−/g, ' minus ');
+    speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+  } catch (e) {}
+}
+const canSpeak = 'speechSynthesis' in window;
+
+function practice() {
+  const L = list(); S.idx = Math.min(Math.max(S.idx, 0), L.length - 1);
+  const q = L[S.idx], tr = S.tries[q.id] || [], solved = tr.includes(q.ans), reveal = solved || tr.length >= 2;
+  let fb = '';
+  if (solved && tr.length === 1) fb = `<span class="ok">Yes! That's right.</span><span class="why">${esc(q.why)}</span>`;
+  else if (solved) fb = `<span class="ok">You got it!</span><span class="why">${esc(q.why)}</span>`;
+  else if (reveal) fb = `<span class="bad">The answer is ${'ABCDE'[q.ans]}.</span><span class="why">${esc(q.why)}</span>`;
+  else if (tr.length) fb = `<span class="bad">Not quite. Try again, or tap Hint.</span>`;
+  const opts = q.opts.map((o, i) => {
+    const cls = (tr.includes(i) && i !== q.ans) ? ' no' : (reveal && i === q.ans) ? ' yes' : '';
+    return `<button type="button" class="opt${cls}" data-o="${i}" aria-label="Answer ${'ABCDE'[i]}"><span class="let">${'ABCDE'[i]}</span><span>${optHTML(o)}</span></button>`;
+  }).join('');
+  const dots = L.map((x, i) => `<button type="button" class="dot ${S.first[x.id] || ''}${i === S.idx ? ' cur' : ''}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('');
+  $('card').innerHTML = `
+   <div class="meta"><span>${esc(TOP[q.topic].name)} · Question ${S.idx+1} of ${L.length}</span><span class="pts p${q.pts}">${q.pts} points</span></div>
+   <p class="qtext">${esc(q.q)}</p>${figHTML(q)}
+   <div class="opts ${isRow(q) ? 'row' : ''}">${opts}</div>
+   <div class="fb">${fb}</div>
+   ${S.hint ? `<div class="hint"><b>Hint:</b> ${esc(TOP[q.topic].tip)}</div>` : ''}
+   <div class="bar"><div class="grp"><button type="button" class="b" id="hintB">${S.hint ? 'Hide hint' : 'Hint'}</button>${canSpeak ? '<button type="button" class="b" id="sayB">Read it to me</button>' : ''}</div>
+    <div class="grp"><button type="button" class="b" id="prevB" ${S.idx === 0 ? 'disabled' : ''}>Back</button><button type="button" class="b main" id="nextB" ${S.idx === L.length-1 ? 'disabled' : ''}>Next</button></div></div>
+   <div class="dots">${dots}</div>`;
+  $('hintB').onclick = () => { S.hint = !S.hint; render(); };
+  if (canSpeak) $('sayB').onclick = () => speak(q);
+  $('prevB').onclick = () => go(S.idx - 1); $('nextB').onclick = () => go(S.idx + 1);
+  $('card').querySelectorAll('.dot').forEach(d => d.onclick = () => go(+d.dataset.i));
+  $('card').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const i = +b.dataset.o, t = S.tries[q.id] || (S.tries[q.id] = []);
+    if (t.includes(q.ans) || t.length >= 2 || t.includes(i)) return;
+    t.push(i);
+    if (!S.first[q.id]) { S.first[q.id] = i === q.ans ? 'right' : 'wrong'; store(); }
+    render();
+  });
+}
+function go(i) { S.idx = i; S.hint = false; render(); }
+
+function newTest() {
+  const pick = p => QS.filter(q => q.pts === p).map(q => [Math.random(), q.id]).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]);
+  S.test = { ids: [...pick(3), ...pick(4), ...pick(5)], ans: {}, end: Date.now() + 75*60*1000, done: false, idx: 0 };
+}
+const left = () => Math.max(0, Math.round((S.test.end - Date.now())/1000));
+const fmt = s => `${Math.floor(s/60)}:${String(s % 60).padStart(2, '0')}`;
+const qById = id => QS.find(q => q.id === id);
+function testView() {
+  const X = S.test;
+  if (!X) {
+    $('card').innerHTML = `<h2 style="font-size:34px">Practice test</h2>
+     <p class="qtext" style="font-weight:600">24 questions picked at random from the workbook, set up like the real paper: 8 three-point questions first, then 8 four-point and 8 five-point questions. There's a 75-minute clock, and she won't see answers until she finishes.</p>
+     <p>Each test is different. Answer every question, because a wrong answer costs nothing.</p>
+     <div class="bar"><span></span><button type="button" class="b main" id="startB">Start the test</button></div>`;
+    $('startB').onclick = () => { newTest(); render(); };
+    return;
+  }
+  const q = qById(X.ids[X.idx]), mine = X.ans[q.id], over = X.done;
+  const score = X.ids.reduce((s, id) => { const z = qById(id); return s + (X.ans[id] === z.ans ? z.pts : 0); }, 0);
+  const n = Object.keys(X.ans).length;
+  const head = over
+    ? `<div class="meta"><span>Test finished · ${X.ids.filter(id => X.ans[id] === qById(id).ans).length} of 24 right</span><span class="score">${score}<span style="font-size:22px"> / 96</span></span></div>`
+    : `<div class="meta"><span>Answered ${n} of 24</span><span class="timer${left() < 300 ? ' low' : ''}" id="clock">${fmt(left())}</span></div>`;
+  const opts = q.opts.map((o, i) => {
+    let cls = '';
+    if (over) cls = i === q.ans ? ' yes' : i === mine ? ' no' : ''; else if (i === mine) cls = ' sel';
+    return `<button type="button" class="opt${cls}" data-o="${i}" aria-label="Answer ${'ABCDE'[i]}"><span class="let">${'ABCDE'[i]}</span><span>${optHTML(o)}</span></button>`;
+  }).join('');
+  const dots = X.ids.map((id, i) => { const z = qById(id); const st = over ? (X.ans[id] === z.ans ? 'right' : 'wrong') : (X.ans[id] !== undefined ? 'done' : ''); return `<button type="button" class="dot ${st}${i === X.idx ? ' cur' : ''}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`; }).join('');
+  const fin = over ? `<button type="button" class="b main" id="againB">New test</button>`
+    : S.confirmFinish ? `<span class="small">${24 - n ? `${24 - n} not answered yet. ` : ''}Finish now?</span> <button type="button" class="b main" id="yesF">Finish</button> <button type="button" class="b" id="noF">Keep going</button>`
+    : `<button type="button" class="b" id="finB">Finish test</button>`;
+  $('card').innerHTML = `${head}
+   <p class="meta" style="margin-top:10px"><span>Question ${X.idx+1} · ${esc(TOP[q.topic].name)}</span><span class="pts p${q.pts}">${q.pts} points</span></p>
+   <p class="qtext">${esc(q.q)}</p>${figHTML(q)}
+   <div class="opts ${isRow(q) ? 'row' : ''}">${opts}</div>
+   <div class="fb">${over ? (mine === undefined ? '<span class="bad">Left blank.</span>' : '') + `<span class="why">${esc(q.why)}</span>` : ''}</div>
+   <div class="bar"><div class="grp"><button type="button" class="b" id="prevB" ${X.idx === 0 ? 'disabled' : ''}>Back</button><button type="button" class="b main" id="nextB" ${X.idx === 23 ? 'disabled' : ''}>Next</button>${canSpeak ? '<button type="button" class="b" id="sayB">Read it to me</button>' : ''}</div><div class="grp" style="align-items:center">${fin}</div></div>
+   <div class="dots">${dots}</div>`;
+  const nav = i => { X.idx = i; S.confirmFinish = false; render(); };
+  $('prevB').onclick = () => nav(X.idx - 1); $('nextB').onclick = () => nav(X.idx + 1);
+  if (canSpeak) $('sayB').onclick = () => speak(q);
+  $('card').querySelectorAll('.dot').forEach(d => d.onclick = () => nav(+d.dataset.i));
+  if (!over) $('card').querySelectorAll('.opt').forEach(b => b.onclick = () => { X.ans[q.id] = +b.dataset.o; render(); });
+  if ($('finB')) $('finB').onclick = () => { S.confirmFinish = true; render(); };
+  if ($('noF')) $('noF').onclick = () => { S.confirmFinish = false; render(); };
+  if ($('yesF')) $('yesF').onclick = () => { X.done = true; X.idx = 0; S.confirmFinish = false; render(); };
+  if ($('againB')) $('againB').onclick = () => { S.test = null; render(); };
+}
+
+function side() {
+  const tp = S.view === 'all' || S.view === 'test' ? null : TOP[S.view];
+  $('tip').innerHTML = tp
+    ? `<h2>Strategy: ${esc(tp.name)}</h2><p>${esc(tp.tip)}</p>`
+    : S.view === 'test'
+      ? `<h2>Test-day habits</h2><p>Do the 3-point questions carefully, because they're the points she should get. If a question takes more than about 3 minutes, pick her best guess, mark it and come back to it. Read all five answers before choosing.</p>`
+      : `<h2>How to use it</h2><p>Do 4 to 6 questions in a sitting and talk through each one. Let her try first. Tap <b>Hint</b> for the strategy, and tap <b>Read it to me</b> if the reading slows her down. After two wrong tries, the answer and the reason appear.</p>`;
+  $('prog').innerHTML = T.map(t => {
+    const qs = QS.filter(q => q.topic === t.id), r = qs.filter(q => S.first[q.id] === 'right').length, w = qs.filter(q => S.first[q.id] === 'wrong').length;
+    return `<div class="pr"><span>${esc(t.name)}</span><span class="track"><i class="r" style="width:${r/qs.length*100}%"></i><i class="w" style="width:${w/qs.length*100}%"></i></span><span>${r + w}/${qs.length}</span></div>`;
+  }).join('');
+  $('resetBox').innerHTML = S.confirmReset
+    ? `<span class="small">Clear all progress?</span> <button class="b main" id="yesR" type="button">Clear</button> <button class="b" id="noR" type="button">Cancel</button>`
+    : `<button class="b" id="reset" type="button">Reset progress</button>`;
+  if ($('reset')) $('reset').onclick = () => { S.confirmReset = true; side(); };
+  if ($('noR')) $('noR').onclick = () => { S.confirmReset = false; side(); };
+  if ($('yesR')) $('yesR').onclick = () => { S.first = {}; S.tries = {}; S.confirmReset = false; store(); render(); };
+}
+function render() {
+  tabs();
+  if (S.view === 'test') testView(); else practice();
+  side();
+  $('tabs').querySelectorAll('.tab').forEach(b => b.onclick = () => { S.view = b.dataset.v; S.idx = 0; S.hint = false; store(); render(); });
+}
+setInterval(() => {
+  if (S.view !== 'test' || !S.test || S.test.done) return;
+  const s = left(), c = $('clock');
+  if (s <= 0) { S.test.done = true; S.test.idx = 0; render(); return; }
+  if (c) { c.textContent = fmt(s); c.classList.toggle('low', s < 300); }
+}, 1000);
+render();
+}
+</script>
+</body>
+</html>
